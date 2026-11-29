@@ -1,0 +1,49 @@
+{
+  "brand": "Miqyas",
+  "nav": {
+    "home": "Budget Calculator",
+    "checklist": "SEO & RTL Checklist",
+    "about": "Methodology"
+  },
+  "hero": {
+    "badge": "Performance & SEO Tool · Resux",
+    "title": "Measure your page weight and launch readiness before shipping.",
+    "lede": "Interactive network payload estimator and bilingual Technical SEO checklist built with HTML-first Resux resumability.",
+    "toChecklist": "Open Launch Checklist →"
+  },
+  "calc": {
+    "heading": "Payload & Speed Budget Estimator",
+    "sub": "Adjust bundle weights and network tier to model first-load budget.",
+    "jsLabel": "Client JavaScript Weight (KB)",
+    "imgLabel": "Images & Media Weight (KB)",
+    "thirdPartyLabel": "Third-Party Tracking Scripts",
+    "networkLabel": "Visitor Network Profile",
+    "resumableToggle": "Enable Resux HTML-First Mode (defer interaction handlers)",
+    "transferTime": "Estimated Transfer + RTT",
+    "cpuBudget": "Estimated JS Parse Cost",
+    "totalWeight": "Effective Startup Payload",
+    "statusGood": "Fast Budget — Within 2.5s LCP Target ✓",
+    "statusWarn": "Moderate — Trim Scripts for 4G Devices",
+    "statusHeavy": "Heavy — High Risk of Slow Mobile LCP",
+    "note": "Estimates reflect transfer math (KB x 8 / Mbps + RTT) plus heuristic JS execution cost for relative planning."
+  },
+  "checklist": {
+    "title": "Technical SEO & Bilingual Launch Checklist",
+    "lede": "Verify essential HTML, Schema.org, RTL, and crawling requirements before production release.",
+    "score": "Readiness Score: {percent}% ({done}/{total})",
+    "copyBtn": "Copy Markdown Report",
+    "copied": "Report Copied ✓",
+    "resetBtn": "Reset All"
+  },
+  "about": {
+    "title": "Methodology & Open Source",
+    "lede": "Miqyas is an open-source Resux engineering tool by Mahmoud Abdelrahman & Ruxio.",
+    "p1": "Miqyas turns practical frontend engineering rules into an accessible bilingual calculator: minimizing upfront JavaScript, pairing clean RTL layout logic, and validating SEO foundations early.",
+    "p2": "Its reactive controls compile via Resux without requiring a full client framework hydration runtime.",
+    "repo": "Source on GitHub →",
+    "studio": "Ruxio Studio →"
+  },
+  "footer": {
+    "copy": "© 2026 Miqyas Web Vitals — Open-source Resux developer tool by Ruxio."
+  }
+}

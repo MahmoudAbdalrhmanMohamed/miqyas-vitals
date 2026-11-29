@@ -1,0 +1,88 @@
+<script setup lang="ts">
+import { computed, ref } from "vue"
+import { useI18n } from "resuxjs/i18n"
+import { CHECKLIST_ITEMS, SITE_URL, formatChecklistMarkdown } from "~/shared/calculator"
+
+const i18n = useI18n()
+const isAr = computed(() => i18n.locale.value === "ar")
+const checkedIds = ref<string[]>(["server-html", "unique-meta"])
+const copied = ref(false)
+
+const percent = computed(() => Math.round((checkedIds.value.length / CHECKLIST_ITEMS.length) * 100))
+const scoreLabel = computed(() =>
+  i18n.t("checklist.score", {
+    percent: percent.value,
+    done: checkedIds.value.length,
+    total: CHECKLIST_ITEMS.length
+  })
+)
+
+function toggleItem(id: string) {
+  if (checkedIds.value.includes(id)) {
+    checkedIds.value = checkedIds.value.filter((entry) => entry !== id)
+    return
+  }
+  checkedIds.value = [...checkedIds.value, id]
+}
+
+function resetAll() {
+  checkedIds.value = []
+}
+
+function copyReport() {
+  const clip = globalThis.navigator?.clipboard
+  if (!clip) return
+  const markdown = formatChecklistMarkdown(checkedIds.value, isAr.value)
+  clip.writeText(markdown).then(() => {
+    copied.value = true
+    setTimeout(() => { copied.value = false }, 2000)
+  })
+}
+
+useSeoMeta({
+  title: isAr.value ? "قائمة فحص السيو وRTL | مقياس" : "Technical SEO & RTL Checklist | Miqyas",
+  description: isAr.value
+    ? "قائمة تحقق تفاعلية لمعايير السيو التقني، وبيانات Schema.org، ودعم اللغة العربية RTL."
+    : "Interactive Technical SEO, Schema.org, and Arabic RTL launch readiness checklist built on Resux.",
+  ogUrl: `${SITE_URL}${i18n.localePath("/checklist")}`
+})
+</script>
+
+<template>
+  <main class="container page narrow">
+    <p class="eyebrow">{{ i18n.t("brand") }}</p>
+    <h1>{{ i18n.t("checklist.title") }}</h1>
+    <p class="lede">{{ i18n.t("checklist.lede") }}</p>
+
+    <div class="checklist-bar">
+      <strong>{{ scoreLabel }}</strong>
+      <div class="mini-btns">
+        <button class="btn primary" type="button" @click="copyReport">
+          {{ copied ? i18n.t("checklist.copied") : i18n.t("checklist.copyBtn") }}
+        </button>
+        <button class="btn ghost" type="button" @click="resetAll">
+          {{ i18n.t("checklist.resetBtn") }}
+        </button>
+      </div>
+    </div>
+
+    <div class="checklist-stack">
+      <button
+        v-for="item in CHECKLIST_ITEMS"
+        :key="item.id"
+        type="button"
+        class="check-card"
+        :class="{ checked: checkedIds.includes(item.id) }"
+        :aria-pressed="checkedIds.includes(item.id) ? 'true' : 'false'"
+        @click="toggleItem(item.id)"
+      >
+        <span class="check-box" aria-hidden="true">{{ checkedIds.includes(item.id) ? "✓" : "" }}</span>
+        <span class="check-content">
+          <small class="cat">{{ isAr ? item.categoryAr : item.categoryEn }}</small>
+          <strong>{{ isAr ? item.titleAr : item.titleEn }}</strong>
+          <span class="muted">{{ isAr ? item.whyAr : item.whyEn }}</span>
+        </span>
+      </button>
+    </div>
+  </main>
+</template>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /__resux/
+
+Sitemap: https://miqyas-vitals.vercel.app/sitemap.xml
