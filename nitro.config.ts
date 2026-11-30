@@ -53,25 +53,40 @@ export default {
     },
     "/__resux/handlers/**": {
       headers: {
-        "cache-control": "public, max-age=31536000, immutable"
+        "cache-control": "public, max-age=0, must-revalidate"
       }
     },
     "/__resux/plugins/**": {
       headers: {
-        "cache-control": "public, max-age=31536000, immutable"
+        "cache-control": "public, max-age=0, must-revalidate"
       }
     },
     "/__resux/middleware/**": {
       headers: {
-        "cache-control": "public, max-age=31536000, immutable"
+        "cache-control": "public, max-age=0, must-revalidate"
       }
     },
     "/__resux/vue-islands/**": {
       headers: {
-        "cache-control": "public, max-age=31536000, immutable"
+        "cache-control": "public, max-age=0, must-revalidate"
       }
     },
     "/__resux/runtime-client.mjs": {
+      headers: {
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    "/__resux/client-enhancements.mjs": {
+      headers: {
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    "/__resux/chunks/**": {
+      headers: {
+        "cache-control": "public, max-age=31536000, immutable"
+      }
+    },
+    "/__resux/assets/**": {
       headers: {
         "cache-control": "public, max-age=31536000, immutable"
       }
