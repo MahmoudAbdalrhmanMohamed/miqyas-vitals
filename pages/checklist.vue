@@ -1,12 +1,25 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { useI18n } from "resuxjs/i18n"
-import { CHECKLIST_ITEMS, SITE_URL, formatChecklistMarkdown } from "~/shared/calculator"
+import { copyTextReliable } from "~/shared/clipboard"
+import {
+  CHECKLIST_ITEMS,
+  SITE_URL,
+  downloadMarkdownFile,
+  formatChecklistMarkdown,
+  loadStoredIds,
+  saveStoredIds
+} from "~/shared/calculator"
 
+const STORAGE_KEY = "miqyas-checklist-v1"
 const i18n = useI18n()
 const isAr = computed(() => i18n.locale.value === "ar")
 const checkedIds = ref<string[]>(["server-html", "unique-meta"])
 const copied = ref(false)
+
+function hydrateFromStorage() {
+  checkedIds.value = loadStoredIds(STORAGE_KEY, ["server-html", "unique-meta"])
+}
 
 const percent = computed(() => Math.round((checkedIds.value.length / CHECKLIST_ITEMS.length) * 100))
 const scoreLabel = computed(() =>
@@ -20,23 +33,28 @@ const scoreLabel = computed(() =>
 function toggleItem(id: string) {
   if (checkedIds.value.includes(id)) {
     checkedIds.value = checkedIds.value.filter((entry) => entry !== id)
-    return
+  } else {
+    checkedIds.value = [...checkedIds.value, id]
   }
-  checkedIds.value = [...checkedIds.value, id]
+  copied.value = false
+  saveStoredIds(STORAGE_KEY, checkedIds.value)
 }
 
 function resetAll() {
   checkedIds.value = []
+  copied.value = false
+  saveStoredIds(STORAGE_KEY, [])
 }
 
-function copyReport() {
-  const clip = globalThis.navigator?.clipboard
-  if (!clip) return
+async function copyReport() {
   const markdown = formatChecklistMarkdown(checkedIds.value, isAr.value)
-  clip.writeText(markdown).then(() => {
-    copied.value = true
-    setTimeout(() => { copied.value = false }, 2000)
-  })
+  const ok = await copyTextReliable(markdown)
+  if (ok) copied.value = true
+}
+
+function downloadChecklist() {
+  const markdown = formatChecklistMarkdown(checkedIds.value, isAr.value)
+  downloadMarkdownFile("miqyas-seo-rtl-checklist.md", markdown)
 }
 
 useSeoMeta({
@@ -50,6 +68,7 @@ useSeoMeta({
 
 <template>
   <main class="container page narrow">
+    <button type="button" hidden aria-hidden="true" tabindex="-1" data-rx-hydrate="miqyas-checklist-v1" @click="hydrateFromStorage"></button>
     <p class="eyebrow">{{ i18n.t("brand") }}</p>
     <h1>{{ i18n.t("checklist.title") }}</h1>
     <p class="lede">{{ i18n.t("checklist.lede") }}</p>
@@ -59,6 +78,9 @@ useSeoMeta({
       <div class="mini-btns">
         <button class="btn primary" type="button" @click="copyReport">
           {{ copied ? i18n.t("checklist.copied") : i18n.t("checklist.copyBtn") }}
+        </button>
+        <button class="btn ghost" type="button" @click="downloadChecklist">
+          {{ i18n.t("checklist.downloadBtn") }}
         </button>
         <button class="btn ghost" type="button" @click="resetAll">
           {{ i18n.t("checklist.resetBtn") }}

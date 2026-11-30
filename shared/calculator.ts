@@ -16,14 +16,42 @@ export interface ChecklistItem {
   whyAr: string
 }
 
+export interface AuditCheckItem {
+  id: string
+  status: "pass" | "warn" | "fail"
+  labelEn: string
+  labelAr: string
+  detailEn: string
+  detailAr: string
+}
+
+export interface LiveAuditResult {
+  ok: boolean
+  code?: string
+  targetUrl?: string
+  status?: number
+  ttfbMs?: number
+  htmlKb?: number
+  externalScripts?: number
+  robotsMeta?: string
+  score?: number
+  checks?: AuditCheckItem[]
+}
+
 export const SITE_URL = "https://miqyas-vitals.vercel.app"
 export const REPO_URL = "https://github.com/MahmoudAbdalrhmanMohamed/miqyas-vitals"
 export const STUDIO_URL = "https://ruxio-site.vercel.app"
 
+export const PRESET_AUDIT_URLS = [
+  "https://ruxio-site.vercel.app",
+  "https://khatwa-lms.vercel.app",
+  "https://qalam-press.vercel.app"
+]
+
 export const NETWORK_PROFILES: NetworkProfile[] = [
   { id: "wifi", mbps: 25, rttMs: 20, labelEn: "Fiber / Wi-Fi (25 Mbps)", labelAr: "واي فاي سريع (25 ميجابت)" },
-  { id: "4g", mbps: 8, rttMs: 65, labelEn: "Typical Mobile 4G (8 Mbps)", labelAr: "اتصال جوال 4G (8 ميجابت)" },
-  { id: "3g", mbps: 1.5, rttMs: 220, labelEn: "Slow 3G Mobile (1.5 Mbps)", labelAr: "شبكة 3G ضعيفة (1.5 ميجابت)" }
+  { id: "4g", mbps: 8, rttMs: 65, labelEn: "Mobile 4G (8 Mbps)", labelAr: "جوال 4G (8 ميجابت)" },
+  { id: "3g", mbps: 1.5, rttMs: 220, labelEn: "Slow 3G (1.5 Mbps)", labelAr: "شبكة 3G (1.5 ميجابت)" }
 ]
 
 export const CHECKLIST_ITEMS: ChecklistItem[] = [
@@ -101,6 +129,44 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
   }
 ]
 
+export function clampNumber(raw: unknown, min: number, max: number, fallback: number): number {
+  const num = Number(raw)
+  if (!Number.isFinite(num)) return fallback
+  return Math.max(min, Math.min(max, Math.round(num)))
+}
+
+export function readEventNumber(ev: unknown, min: number, max: number, fallback: number): number {
+  if (!ev || typeof ev !== "object") return fallback
+  const target = (ev as { target?: { value?: unknown } }).target
+  return clampNumber(target?.value, min, max, fallback)
+}
+
+export function readFormInputValue(formId: string, fieldName: string): string {
+  const doc = globalThis.document
+  if (!doc) return ""
+  const formEl = doc.getElementById(formId)
+  if (!formEl || !(formEl instanceof globalThis.HTMLFormElement)) return ""
+  const data = new globalThis.FormData(formEl)
+  return String(data.get(fieldName) || "").trim()
+}
+
+export function setFormInputValue(formId: string, fieldId: string, val: string): void {
+  const doc = globalThis.document
+  if (!doc) return
+  const inputEl = doc.getElementById(fieldId)
+  if (inputEl && inputEl instanceof globalThis.HTMLInputElement) {
+    inputEl.value = val
+    return
+  }
+  const formEl = doc.getElementById(formId)
+  if (formEl && formEl instanceof globalThis.HTMLFormElement) {
+    const named = formEl.elements.namedItem(fieldId)
+    if (named && named instanceof globalThis.HTMLInputElement) {
+      named.value = val
+    }
+  }
+}
+
 export function formatChecklistMarkdown(checkedIds: string[], isAr: boolean): string {
   const pct = Math.round((checkedIds.length / CHECKLIST_ITEMS.length) * 100)
   const lines = [
@@ -113,4 +179,114 @@ export function formatChecklistMarkdown(checkedIds: string[], isAr: boolean): st
     lines.push(`- [${mark}] ${title}`)
   }
   return lines.join("\n")
+}
+
+export function formatLiveAuditMarkdown(audit: LiveAuditResult, isAr: boolean): string {
+  if (!audit.ok || !audit.targetUrl) return ""
+  const lines = [
+    isAr
+      ? `# تقرير فحص السيو والأداء: ${audit.targetUrl}`
+      : `# Live Technical SEO & Vitals Audit: ${audit.targetUrl}`,
+    "",
+    `- Score: ${audit.score ?? 0}/100`,
+    `- Status: HTTP ${audit.status ?? 0}`,
+    `- Response Time (TTFB): ${audit.ttfbMs ?? 0} ms`,
+    `- HTML Size: ${audit.htmlKb ?? 0} KB`,
+    `- External Scripts: ${audit.externalScripts ?? 0}`,
+    ""
+  ]
+  for (const chk of audit.checks || []) {
+    const badge = chk.status === "pass" ? "PASS" : chk.status === "warn" ? "WARN" : "FAIL"
+    const label = isAr ? chk.labelAr : chk.labelEn
+    const detail = isAr ? chk.detailAr : chk.detailEn
+    lines.push(`- [${badge}] **${label}** — ${detail}`)
+  }
+  return lines.join("\n")
+}
+
+export function downloadMarkdownFile(filename: string, content: string): boolean {
+  try {
+    const doc = globalThis.document
+    if (!doc?.body || typeof globalThis.Blob === "undefined") return false
+    const blob = new globalThis.Blob([content], { type: "text/markdown;charset=utf-8" })
+    const url = globalThis.URL.createObjectURL(blob)
+    const link = doc.createElement("a")
+    link.href = url
+    link.download = filename
+    doc.body.appendChild(link)
+    link.click()
+    doc.body.removeChild(link)
+    setTimeout(() => globalThis.URL.revokeObjectURL(url), 1000)
+    return true
+  } catch {
+    return false
+  }
+}
+
+export function loadStoredIds(storageKey: string, fallback: string[]): string[] {
+  try {
+    const raw = globalThis.localStorage?.getItem(storageKey)
+    if (!raw) return fallback
+    const parsed = JSON.parse(raw)
+    if (Array.isArray(parsed) && parsed.every((x) => typeof x === "string")) {
+      return parsed
+    }
+    return fallback
+  } catch {
+    return fallback
+  }
+}
+
+export function saveStoredIds(storageKey: string, ids: string[]): void {
+  try {
+    globalThis.localStorage?.setItem(storageKey, JSON.stringify(ids))
+  } catch {}
+}
+
+export function createInitialAuditResult(): LiveAuditResult | null {
+  return null
+}
+
+export function isBlockedClientUrl(rawUrl: string): boolean {
+  let candidate = rawUrl.trim()
+  if (!candidate) return true
+  if (!/^https?:\/\//i.test(candidate)) candidate = `https://${candidate}`
+  try {
+    const parsed = new URL(candidate)
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return true
+    if (parsed.username || parsed.password) return true
+    const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, "")
+    if (!host || host === "localhost" || host.endsWith(".local") || host.endsWith(".internal")) return true
+    if (host === "::1" || host.startsWith("fe80:") || host.startsWith("fc") || host.startsWith("fd")) return true
+    const ipv4 = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/)
+    if (ipv4) {
+      const a = Number(ipv4[1])
+      const b = Number(ipv4[2])
+      if (a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31)) {
+        return true
+      }
+    }
+    return false
+  } catch {
+    return true
+  }
+}
+
+export async function runLiveAuditRequest(targetUrl: string): Promise<LiveAuditResult> {
+  if (isBlockedClientUrl(targetUrl)) {
+    return { ok: false, code: "invalid_url" }
+  }
+  const res = await globalThis.fetch("/api/audit", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ url: targetUrl })
+  })
+  const data = (await res.json().catch(() => null)) as LiveAuditResult | null
+  if (!res.ok || !data || !data.ok) {
+    return {
+      ok: false,
+      code: data?.code === "invalid_url" || data?.code === "blocked_redirect" ? "invalid_url" : "fetch_failed"
+    }
+  }
+  return data
 }

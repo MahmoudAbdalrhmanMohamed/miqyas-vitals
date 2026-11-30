@@ -1,15 +1,32 @@
 {
   "brand": "Miqyas",
   "nav": {
-    "home": "Budget Calculator",
+    "home": "Live Auditor & Budget",
     "checklist": "SEO & RTL Checklist",
     "about": "Methodology"
   },
   "hero": {
-    "badge": "Performance & SEO Tool · Resux",
-    "title": "Measure your page weight and launch readiness before shipping.",
-    "lede": "Interactive network payload estimator and bilingual Technical SEO checklist built with HTML-first Resux resumability.",
+    "badge": "Real-Time SEO Auditor & Budget Tool · Resux",
+    "title": "Inspect any live website or model your speed budget before launch.",
+    "lede": "Run a real server-side Technical SEO, Schema.org & RTL audit on any public URL, estimate 4G/3G payload latency, and export Markdown launch reports.",
     "toChecklist": "Open Launch Checklist →"
+  },
+  "audit": {
+    "heading": "Live Website SEO, HTML & RTL Inspector",
+    "sub": "Enter any public https:// URL to fetch live server HTML and verify TTFB, canonical, hreflang, H1, JSON-LD, and image accessibility.",
+    "placeholder": "https://ruxio-site.vercel.app",
+    "runBtn": "Run Live Audit",
+    "running": "Inspecting URL...",
+    "presetsLabel": "Try live sites:",
+    "errorInvalid": "Please enter a valid public http:// or https:// domain (localhost and private IPs are blocked).",
+    "errorFetch": "Unable to fetch that URL within 8.5s. Verify the site is publicly reachable.",
+    "scoreLabel": "Readiness Score",
+    "ttfb": "Server TTFB",
+    "htmlWeight": "Initial HTML",
+    "scripts": "External Scripts",
+    "copyReport": "Copy Audit Markdown",
+    "copied": "Audit Copied ✓",
+    "downloadReport": "Download .md"
   },
   "calc": {
     "heading": "Payload & Speed Budget Estimator",
@@ -29,17 +46,18 @@
   },
   "checklist": {
     "title": "Technical SEO & Bilingual Launch Checklist",
-    "lede": "Verify essential HTML, Schema.org, RTL, and crawling requirements before production release.",
+    "lede": "Verify essential HTML, Schema.org, RTL, and crawling requirements before production release (saved automatically in this browser).",
     "score": "Readiness Score: {percent}% ({done}/{total})",
     "copyBtn": "Copy Markdown Report",
     "copied": "Report Copied ✓",
+    "downloadBtn": "Download .md",
     "resetBtn": "Reset All"
   },
   "about": {
     "title": "Methodology & Open Source",
     "lede": "Miqyas is an open-source Resux engineering tool by Mahmoud Abdelrahman & Ruxio.",
-    "p1": "Miqyas turns practical frontend engineering rules into an accessible bilingual calculator: minimizing upfront JavaScript, pairing clean RTL layout logic, and validating SEO foundations early.",
-    "p2": "Its reactive controls compile via Resux without requiring a full client framework hydration runtime.",
+    "p1": "Miqyas pairs a real SSR HTML inspection API with a deterministic mobile payload calculator so teams can catch slow JS budgets, broken canonicals, missing RTL dir attributes, and missing JSON-LD before production release.",
+    "p2": "Built with Resux resumability and Nitro server routes — zero client hydration framework overhead.",
     "repo": "Source on GitHub →",
     "studio": "Ruxio Studio →"
   },
