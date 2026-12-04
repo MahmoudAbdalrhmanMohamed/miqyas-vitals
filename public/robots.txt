@@ -1,5 +1,50 @@
+# Robots.txt for Miqyas Web Vitals (https://miqyas-vitals.vercel.app)
+
 User-agent: *
 Allow: /
+Allow: /checklist
+Allow: /about
+Allow: /ar
+Allow: /ar/checklist
+Allow: /ar/about
+Allow: /images/
+Allow: /styles.css
 Disallow: /__resux/
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /__resux/
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /__resux/
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /__resux/
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /__resux/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /__resux/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /__resux/
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /__resux/
+Disallow: /api/
 
 Sitemap: https://miqyas-vitals.vercel.app/sitemap.xml

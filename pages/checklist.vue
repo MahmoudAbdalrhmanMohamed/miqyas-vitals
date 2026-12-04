@@ -4,12 +4,12 @@ import { useI18n } from "resuxjs/i18n"
 import { copyTextReliable } from "~/shared/clipboard"
 import {
   CHECKLIST_ITEMS,
-  SITE_URL,
   downloadMarkdownFile,
   formatChecklistMarkdown,
   loadStoredIds,
   saveStoredIds
 } from "~/shared/calculator"
+import { buildMiqyasSeo } from "~/shared/seo"
 
 const STORAGE_KEY = "miqyas-checklist-v1"
 const i18n = useI18n()
@@ -57,13 +57,20 @@ function downloadChecklist() {
   downloadMarkdownFile("miqyas-seo-rtl-checklist.md", markdown)
 }
 
-useSeoMeta({
+const seo = buildMiqyasSeo({
+  routeKey: "checklist",
+  isAr: i18n.locale.value === "ar",
   title: isAr.value ? "قائمة فحص السيو وRTL | مقياس" : "Technical SEO & RTL Checklist | Miqyas",
   description: isAr.value
     ? "قائمة تحقق تفاعلية لمعايير السيو التقني، وبيانات Schema.org، ودعم اللغة العربية RTL."
     : "Interactive Technical SEO, Schema.org, and Arabic RTL launch readiness checklist built on Resux.",
-  ogUrl: `${SITE_URL}${i18n.localePath("/checklist")}`
+  keywords: "Technical SEO checklist, Arabic RTL checklist, Schema.org audit, launch readiness, Miqyas",
+  path: i18n.localePath("/checklist"),
+  ogImageAlt: isAr.value ? "قائمة فحص السيو التقني ودعم RTL | مقياس" : "Miqyas Technical SEO & Arabic RTL Launch Checklist"
 })
+
+useSeoMeta(seo.seoMeta)
+useHead(seo.head)
 </script>
 
 <template>

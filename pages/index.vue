@@ -5,8 +5,6 @@ import { copyTextReliable } from "~/shared/clipboard"
 import {
   NETWORK_PROFILES,
   PRESET_AUDIT_URLS,
-  REPO_URL,
-  SITE_URL,
   clampNumber,
   createInitialAuditResult,
   downloadMarkdownFile,
@@ -16,6 +14,7 @@ import {
   runLiveAuditRequest,
   setFormInputValue
 } from "~/shared/calculator"
+import { MIQYAS_FAQS, buildMiqyasSeo } from "~/shared/seo"
 
 const i18n = useI18n()
 const isAr = computed(() => i18n.locale.value === "ar")
@@ -132,30 +131,21 @@ function downloadAuditReport() {
   downloadMarkdownFile("miqyas-live-audit.md", md)
 }
 
-useSeoMeta({
+const seo = buildMiqyasSeo({
+  routeKey: "home",
+  isAr: i18n.locale.value === "ar",
   title: isAr.value ? "مقياس | فحص المواقع المباشر وحاسبة الأداء" : "Miqyas | Live Website SEO Auditor & Speed Budget Calculator",
   description: isAr.value
     ? "أداة تفاعلية ثنائية اللغة لفحص الروابط الحية من الخادم، وحساب ميزانية الأداء والسيو التقني ودعم RTL."
     : "Real-time server-side Technical SEO, HTML, Schema.org & RTL auditor plus 4G/3G payload budget estimator built on Resux.",
-  ogUrl: `${SITE_URL}${i18n.localePath("/")}`
+  keywords:
+    "Miqyas Web Vitals, live SEO auditor, Core Web Vitals calculator, RTL checker, Technical SEO tool, Resux",
+  path: i18n.localePath("/"),
+  ogImageAlt: isAr.value ? "مقياس - أداة فحص السيو وميزانية الأداء" : "Miqyas Web Vitals — Live SEO Auditor & Speed Budget Calculator"
 })
 
-useHead({
-  script: [
-    {
-      type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        name: "Miqyas Web Vitals & Live SEO Auditor",
-        applicationCategory: "DeveloperApplication",
-        operatingSystem: "Any",
-        url: SITE_URL,
-        codeRepository: REPO_URL
-      })
-    }
-  ]
-})
+useSeoMeta(seo.seoMeta)
+useHead(seo.head)
 </script>
 
 <template>
@@ -394,6 +384,21 @@ useHead({
 
           <p class="muted note">{{ i18n.t("calc.note") }}</p>
         </div>
+      </div>
+    </section>
+
+    <section class="calc-shell" aria-labelledby="miqyas-faq-heading">
+      <div class="calc-head">
+        <div>
+          <h2 id="miqyas-faq-heading">{{ isAr ? "أسئلة شائعة حول فحص السيو وميزانية الأداء" : "Direct Answers on SEO Auditing & Budgets" }}</h2>
+          <p class="muted">{{ isAr ? "ملخص تقني واضح لكيفية عمل مقياس في الخادم ونماذج الشبكات." : "Clear technical answers on Miqyas server auditing, RTT math, and RTL readiness." }}</p>
+        </div>
+      </div>
+      <div class="faq-grid">
+        <article v-for="faq in MIQYAS_FAQS" :key="faq.id" class="faq-card">
+          <h3>{{ isAr ? faq.qAr : faq.qEn }}</h3>
+          <p>{{ isAr ? faq.aAr : faq.aEn }}</p>
+        </article>
       </div>
     </section>
   </main>

@@ -9,7 +9,8 @@
     "preview": "resux preview",
     "start": "resux start",
     "inspect": "resux inspect",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "test:seo": "node scripts/validate-seo.mjs"
   },
   "dependencies": {
     "resuxjs": "^1.4.0"

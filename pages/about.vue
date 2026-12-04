@@ -2,17 +2,25 @@
 import { computed } from "vue"
 import { useI18n } from "resuxjs/i18n"
 import { REPO_URL, SITE_URL, STUDIO_URL } from "~/shared/calculator"
+import { buildMiqyasSeo } from "~/shared/seo"
 
 const i18n = useI18n()
 const isAr = computed(() => i18n.locale.value === "ar")
 
-useSeoMeta({
+const seo = buildMiqyasSeo({
+  routeKey: "about",
+  isAr: i18n.locale.value === "ar",
   title: isAr.value ? "المنهجية والمصدر المفتوح | مقياس" : "Methodology | Miqyas Web Vitals",
   description: isAr.value
     ? "منهجية حاسبة مقياس والمستودع المفتوح المصدر بإطار Resux."
     : "Methodology and open-source Resux architecture details for Miqyas Web Vitals Calculator.",
-  ogUrl: `${SITE_URL}${i18n.localePath("/about")}`
+  keywords: "Miqyas methodology, performance budget modeling, open source Resux tool, Core Web Vitals",
+  path: i18n.localePath("/about"),
+  ogImageAlt: isAr.value ? "منهجية مقياس الأداء" : "Miqyas Web Vitals Methodology & Open Source Architecture"
 })
+
+useSeoMeta(seo.seoMeta)
+useHead(seo.head)
 </script>
 
 <template>

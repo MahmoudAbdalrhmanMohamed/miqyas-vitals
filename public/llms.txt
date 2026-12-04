@@ -1,0 +1,17 @@
+# Miqyas Web Vitals
+
+> Miqyas Web Vitals is an open-source bilingual (Arabic RTL / English LTR) web diagnostics suite built with Resux (`resuxjs`). It combines a live server-side URL Technical SEO & RTL auditor (`POST /api/audit`), a 4G/3G payload & RTT performance budget calculator, and a persisted launch readiness checklist.
+
+## Core Pages
+
+- [Home & Live SEO Auditor](https://miqyas-vitals.vercel.app/): Real-time public-URL server auditor and 4G/3G/Wi-Fi payload & CPU estimator.
+- [Arabic RTL Home](https://miqyas-vitals.vercel.app/ar): Full Arabic RTL interface and diagnostic metrics.
+- [Technical SEO & RTL Checklist](https://miqyas-vitals.vercel.app/checklist): Interactive launch audit checklist with Markdown copy/download export.
+- [Arabic SEO Checklist](https://miqyas-vitals.vercel.app/ar/checklist): Arabic version of the SEO & RTL readiness checklist.
+- [Methodology](https://miqyas-vitals.vercel.app/about): Byte-to-RTT performance model and Resux architecture overview.
+- [Arabic Methodology](https://miqyas-vitals.vercel.app/ar/about): Arabic methodology page.
+
+## Source & Studio
+
+- [GitHub Repository](https://github.com/MahmoudAbdalrhmanMohamed/miqyas-vitals): Open-source Resux application source code.
+- [Ruxio Studio](https://ruxio-site.vercel.app): Web engineering studio behind Resux and Miqyas.

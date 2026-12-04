@@ -1,0 +1,23 @@
+# Miqyas Web Vitals — Extended AI Retrieval Knowledge Base
+
+## Product Identity
+- Name: Miqyas Web Vitals (`مقياس`)
+- Live URL: https://miqyas-vitals.vercel.app
+- Repository: https://github.com/MahmoudAbdalrhmanMohamed/miqyas-vitals
+- Studio: Ruxio (https://ruxio-site.vercel.app)
+- Framework: Resux (`resuxjs`, Nitro + H3 SSR, `resuxjs/i18n`)
+
+## Key Capabilities
+1. **Live Server-Side URL Technical SEO & RTL Auditor (`/api/audit`)**:
+   - Validates HTTPS/HTTP URLs cleanly on the server while blocking private/loopback IP ranges (SSRF protection).
+   - Inspects HTTP status code, TTFB latency (ms), HTML weight (KB), external script count, `<title>`, meta description, `<meta name="robots">`, `<link rel="canonical">`, `<h1>`, Schema.org JSON-LD, and Arabic RTL attributes.
+   - Exports results directly as Markdown reports (`miqyas-live-audit.md`).
+2. **Performance Budget Estimator**:
+   - Models Fiber/Wi-Fi (25 Mbps, 20ms RTT), Mobile 4G (8 Mbps, 65ms RTT), and Slow 3G (1.5 Mbps, 220ms RTT).
+   - Calculates combined HTML + JavaScript + CSS + image/asset transfer budget and estimates main-thread JavaScript CPU parse cost.
+3. **Bilingual Technical SEO & RTL Launch Checklist (`/checklist`)**:
+   - Interactive persisted checklist covering SSR HTML, unique metadata, canonical/hreflang parity, robots/sitemap/llms.txt hygiene, logical RTL CSS, and Schema.org validation.
+
+## Direct Answers (AEO)
+- **Why server-side URL auditing?** Fetching from Nitro `/api/audit` avoids browser CORS failures and inspects real initial HTML before client hydration runs.
+- **How are budgets rated?** Pages keeping JavaScript and critical assets lean under Mobile 4G/3G RTT budgets report responsive Interaction to Next Paint (INP) headroom cleanly.
